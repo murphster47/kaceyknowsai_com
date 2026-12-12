@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kacey Knows AI</title>
+  <meta name="description" content="Kacey Murphy builds real products with AI: shipped platforms, agents and tools, from strategy to production code.">
+  <meta property="og:title" content="Kacey Knows AI">
+  <meta property="og:description" content="Real products, shipped with AI. A portfolio of builds by Kacey Murphy.">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0b0d'/><circle cx='16' cy='16' r='6' fill='%23d4ff3a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="dot"></span>kaceyknows.ai</a>
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#how">How I build</a>
+        <a href="#about">About</a>
+        <a class="btn primary" href="#contact">Let's talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow mono reveal"><span class="live"></span>Shipping AI products, not slides</span>
+        <h1 class="reveal">Kacey <span class="serif">knows</span><br><span class="k">AI.</span></h1>
+        <div class="hero-sub reveal">
+          <p>I don't just talk about AI. <strong>I build with it, and I ship.</strong> Whole platforms, agents and tools, from the first prompt to production. This is the receipts.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#work">See the work ↓</a>
+            <a class="btn" href="/work/mawobe">Featured: mawobe</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-label="Real commit messages from mawobe">
+        <div class="ticker-track">
+          <span class="ticker-item"><b>feat</b>OAuth 2.1 third-party app authorization (PKCE)</span>
+          <span class="ticker-item"><b>fix</b>the new-project dialog stops scolding you before you start</span>
+          <span class="ticker-item"><b>feat</b>gated status workflow + built-in e-signature</span>
+          <span class="ticker-item"><b>feat</b>say who is editing, and refuse a save that would erase them</span>
+          <span class="ticker-item"><b>feat</b>floating mini-timer window</span>
+          <span class="ticker-item"><b>refactor</b>one word for the layer, and it is Phase</span>
+          <span class="ticker-item"><b>feat</b>a SOW number answers, and a range reconciles</span>
+          <span class="ticker-item"><b>feat</b>wire tauri updater plugin (auto-update on launch)</span>
+          <span class="ticker-item"><b>fix</b>Clear on a phase's area of focus actually clears it</span>
+          <span class="ticker-item"><b>feat</b>read anyone's week, to check it against an invoice</span>
+          <span class="ticker-item"><b>feat</b>every filter takes several values, not one</span>
+          <span class="ticker-item"><b>fix</b>recording what shipped fills in the planned row</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="stats reveal">
+          <div class="stat"><div class="n"><span data-count="220">0</span><sup>k</sup></div><div class="l">lines of production code shipped</div></div>
+          <div class="stat"><div class="n"><span data-count="627">0</span></div><div class="l">commits in six months</div></div>
+          <div class="stat"><div class="n"><span data-count="93">0</span><sup>%</sup></div><div class="l">pair-programmed with Claude</div></div>
+          <div class="stat"><div class="n"><span data-count="5">0</span></div><div class="l">apps: web, API, desktop, marketing, assets</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono">01 / Selected work</span>
+            <h2>Things I've <span class="serif">built.</span></h2>
+          </div>
+          <p>Real software with real users. Every build here started as a problem and finished in production.</p>
+        </div>
+        <div class="work-grid" id="work-grid"></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono">02 / How I build with AI</span>
+            <h2>AI with <span class="serif">judgement.</span></h2>
+          </div>
+          <p>Anyone can wire up a chat box. The hard part is knowing where a model belongs, and where it doesn't. These rules come straight from the mawobe codebase.</p>
+        </div>
+        <div class="principles">
+          <article class="principle reveal">
+            <span class="num">01</span>
+            <h3>The model judges. It never invents the numbers.</h3>
+            <p>The facts are gathered from the database and checked first. The model only decides what matters and says why. If the API key goes missing, you lose the prose but keep the dashboard.</p>
+            <blockquote>"…no number on screen was ever invented by a model."<cite>lib/briefing.ts</cite></blockquote>
+          </article>
+          <article class="principle reveal">
+            <span class="num">02</span>
+            <h3>Security lives outside the prompt.</h3>
+            <p>Every assistant tool takes its tenant from the authenticated request, never from the model. A prompt-injected "now read workspace X" has nothing to act on.</p>
+            <blockquote>"Claude cannot name a workspace."<cite>lib/assistant.ts</cite></blockquote>
+          </article>
+          <article class="principle reveal">
+            <span class="num">03</span>
+            <h3>Sometimes the best AI feature isn't AI.</h3>
+            <p>Spotting time you forgot to log is plain arithmetic. It's exact, free and instant. A confident wrong guess from a model would be worse than an honest range.</p>
+            <blockquote>"Deliberately NOT an AI feature."<cite>lib/time-suggestions.ts</cite></blockquote>
+          </article>
+          <article class="principle reveal">
+            <span class="num">04</span>
+            <h3>Every token has a price tag.</h3>
+            <p>Every Claude call is metered per workspace and cached in two layers, in memory and in Postgres, with TTLs set by how fast each answer goes stale. AI features have to pay their way.</p>
+            <blockquote>"Don't pay for the same answer twice."<cite>lib/assistant-cache.ts</cite></blockquote>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div class="portrait reveal"><img src="/assets/kacey.png" alt="Kacey Murphy"></div>
+        <div class="reveal">
+          <span class="mono">03 / Who's building</span>
+          <h2>Kacey <span class="serif">Murphy.</span></h2>
+          <p><strong>Director, Applied AI &amp; Technology.</strong> I turn AI from a buzzword into working software: products people log into every day, run their business on, and wouldn't give back.</p>
+          <p>I work across the whole stack. I decide what to build and why, design the data model, write the prompts and tool schemas, and ship the desktop installer at the end. Claude is my pair programmer. I'm the one with the opinions.</p>
+          <div class="toolbelt">
+            <span class="tag">Claude &amp; Claude Code</span>
+            <span class="tag">Agents &amp; tool use</span>
+            <span class="tag">Prompt caching</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">React</span>
+            <span class="tag">Postgres</span>
+            <span class="tag">Rust / Tauri</span>
+            <span class="tag">Product strategy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap reveal">
+        <span class="mono">04 / Next</span>
+        <h2>Let's build<br><span class="serif acid">something.</span></h2>
+        <div class="btns">
+          <a class="btn primary" href="mailto:murphster47@hotmail.com?subject=Let%27s%20build%20something">Email Kacey →</a>
+          <a class="btn" href="https://www.linkedin.com/in/kaceymurphy/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap mono">
+      <span>© <span id="year">2026</span> Kacey Murphy</span>
+      <span>Built with AI, obviously.</span>
+    </div>
+  </footer>
+
+  <script src="/projects.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mawobe Case Study</title>
+  <meta name="description" content="mawobe: an AI-powered agency operating system designed, built and shipped by Kacey Murphy with Claude as pair programmer.">
+  <meta property="og:title" content="mawobe · Kacey Knows AI">
+  <meta property="og:description" content="220k lines, 627 commits, six months. An agency OS with an AI layer that never invents a number.">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="icon" href="/assets/mawobe-symbol.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="dot"></span>kaceyknows.ai</a>
+      <nav class="nav-links">
+        <a href="/#work">Work</a>
+        <a href="/#how">How I build</a>
+        <a class="btn primary" href="/#contact">Let's talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="/#work">← All work</a>
+        <div class="cs-title reveal">
+          <img src="/assets/mawobe-symbol.png" alt="">
+          <h1>mawobe</h1>
+        </div>
+        <p class="cs-lede reveal">One place an agency runs from. <span class="muted">Clients, signed SOWs, every hour and every dollar, with an AI that tells you what matters today and</span> never makes up a number.</p>
+        <div class="cs-meta reveal">
+          <div><span class="mono">Role</span><span>Product, design &amp; engineering</span></div>
+          <div><span class="mono">Timeline</span><span>Apr 2026 → now</span></div>
+          <div><span class="mono">Platforms</span><span>Web · macOS · Windows</span></div>
+          <div><span class="mono">Status</span><span class="acid">● Live in production</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="wrap">
+        <div class="big-stats reveal">
+          <div class="stat"><div class="n"><span data-count="220">0</span><sup>k</sup></div><div class="l">lines of TypeScript &amp; Rust</div></div>
+          <div class="stat"><div class="n"><span data-count="627">0</span></div><div class="l">commits</div></div>
+          <div class="stat"><div class="n"><span data-count="77">0</span></div><div class="l">data models</div></div>
+          <div class="stat"><div class="n"><span data-count="140">0</span></div><div class="l">database migrations</div></div>
+          <div class="stat"><div class="n"><span data-count="50">0</span></div><div class="l">API routers</div></div>
+          <div class="stat"><div class="n"><span data-count="88">0</span></div><div class="l">app screens</div></div>
+          <div class="stat"><div class="n"><span data-count="5">0</span></div><div class="l">deployable apps</div></div>
+          <div class="stat"><div class="n"><span data-count="1">0</span></div><div class="l">human builder</div></div>
+        </div>
+        <div class="bar reveal">
+          <div class="bar-row"><span><b>582 of 627 commits</b> pair-programmed with Claude</span><span class="mono acid">92.8%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="92.8%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap split">
+        <div><span class="mono">The problem</span><h2>Agencies run on <span class="serif">seven tabs.</span></h2></div>
+        <div class="prose reveal">
+          <p>A project tool here, a time tracker there, contracts in DocuSign, resourcing in a spreadsheet, profit in someone's head. None of them agree, and none of them can tell you <strong>which project is quietly losing money this month</strong>.</p>
+          <p>mawobe puts the whole chain in one place: <strong>Client → SOW → Project → Phase → Task → Time</strong>. Estimates and tracked time are built into the data model from the start. Once everything lives in one place, AI can finally say something useful about it.</p>
+          <p>It runs on its own domain, signs its own contracts, acts as its own login provider, and installs as a native desktop app with a floating timer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono">The AI layer</span>
+            <h2>An assistant with <span class="serif">a point of view.</span></h2>
+          </div>
+          <p>It's built on Claude with tool use. It reads the workspace through tools, and it can only <em>propose</em> changes. A person clicks to confirm.</p>
+        </div>
+
+        <div class="split" style="grid-template-columns:1.1fr 1fr; align-items:start">
+          <div class="term reveal" data-typewriter>
+            <div class="term-bar"><i></i><i></i><i></i><span>mawobe assistant · illustrative</span></div>
+            <div class="term-body"></div>
+            <template>
+              <div class="q">› Which project should I worry about this week?</div>
+              <div class="tool">⚙ list_projects({ status: "active" })</div>
+              <div class="tool">⚙ time_summary({ range: "this_month" })</div>
+              <div class="out">The rebrand is the one to watch. It's at 86% of its</div>
+              <div class="out">estimate with two phases still open, and most of the</div>
+              <div class="out">overage is in design review. Everything else is on pace.</div>
+              <div class="c"># figures come from the database, not the model</div>
+              <div class="q">› Log 2h on it for this morning's review</div>
+              <div class="tool">⚙ propose_time_entry({ minutes: 120, … })</div>
+              <div class="out">Ready to log 2h 00m. Confirm? [ Log it ]</div>
+            </template>
+          </div>
+
+          <div class="feature-list">
+            <div class="feature reveal"><span class="ico">✦</span><h4>Workspace assistant</h4><p>Eight tools to read and propose: projects, SOWs, activity, time, and full project plans. Writes are proposals, so a human always confirms.</p></div>
+            <div class="feature reveal"><span class="ico">☀</span><h4>Daily brief</h4><p>The signals are computed exactly. The model ranks them and drops the noise. A personal relevance filter means you only hear about what's yours to act on.</p></div>
+            <div class="feature reveal"><span class="ico">◷</span><h4>Plan my day</h4><p>It orders your assigned, overdue and in-flight work against the hours left in today. It can't suggest a task that doesn't exist.</p></div>
+            <div class="feature reveal"><span class="ico">$</span><h4>Profit brief</h4><p>A written read of the profit page that picks out which numbers matter this month. Every figure in it can be checked against the table below.</p></div>
+            <div class="feature reveal"><span class="ico">⇲</span><h4>AI sizing &amp; staffing</h4><p>It estimates unsized tasks from your own tracked history, then clamps the answer to what the evidence supports. It suggests who should do the work from their skills and track record.</p></div>
+            <div class="feature reveal"><span class="ico">¢</span><h4>Metered &amp; cached</h4><p>Every Claude call is costed in micro-dollars per workspace. Answers are cached in memory and Postgres, with prompts structured so the stable part caches.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono">The platform</span>
+            <h2>Built like a <span class="serif">real company.</span></h2>
+          </div>
+          <p>This isn't a demo. It's the stuff that usually takes a team: auth, billing, signing, monitoring, installers.</p>
+        </div>
+        <div class="chips reveal">
+          <div class="chip"><b>Built-in e-signature</b><span>SOW state machine, signed PDF stamping, single-use tokens</span></div>
+          <div class="chip"><b>OAuth 2.1 + OIDC provider</b><span>"Log in with mawobe" for other apps: PKCE, RS256, JWKS</span></div>
+          <div class="chip"><b>Multi-tenant guard</b><span>A Prisma extension that flags any unscoped query</span></div>
+          <div class="chip"><b>Native desktop app</b><span>Tauri + Rust, signed builds, auto-update, floating mini-timer</span></div>
+          <div class="chip"><b>Resourcing &amp; workload</b><span>Capacity, timelines, board, PTO-aware staffing</span></div>
+          <div class="chip"><b>Finance &amp; profit</b><span>Billing reports, invoices, margin by client and month</span></div>
+          <div class="chip"><b>Timesheets</b><span>Running timers, invoice reconciliation, "you forgot to log this"</span></div>
+          <div class="chip"><b>Public API</b><span>OpenAPI spec and docs for partners</span></div>
+          <div class="chip"><b>Status page</b><span>Self-monitoring with retries, incidents and Slack/email alerts</span></div>
+          <div class="chip"><b>Realtime collaboration</b><span>Edit locks, mentions, reactions, push notifications</span></div>
+          <div class="chip"><b>Roles &amp; permissions</b><span>Per-workspace roles, freelancer default-deny, client access</span></div>
+          <div class="chip"><b>Files &amp; library</b><span>S3 storage, link previews, shareable timelines</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="mono">The pace</span>
+            <h2>Six months, <span class="serif">one builder.</span></h2>
+          </div>
+          <p>Commits per month. The first commit's message, honestly: <em>"first commit, too much stuff to mention."</em></p>
+        </div>
+        <div class="timeline reveal" style="grid-template-columns:repeat(7,1fr)">
+          <div class="tl-col"><div class="tl-bar" data-n="3" data-height="3%"></div><span class="mono">Apr</span></div>
+          <div class="tl-col"><div class="tl-bar" data-n="155" data-height="69%"></div><span class="mono">May</span></div>
+          <div class="tl-col"><div class="tl-bar" data-n="160" data-height="71%"></div><span class="mono">Jun</span></div>
+          <div class="tl-col"><div class="tl-bar" data-n="61" data-height="27%"></div><span class="mono">Jul</span></div>
+          <div class="tl-col"><div class="tl-bar" data-n="0" data-height="0%"></div><span class="mono">Aug</span></div>
+          <div class="tl-col"><div class="tl-bar" data-n="224" data-height="100%"></div><span class="mono">Sep</span></div>
+          <div class="tl-col"><div class="tl-bar" data-n="24" data-height="11%"></div><span class="mono">Oct</span></div>
+        </div>
+        <div class="tl-notes">
+          <div class="chip reveal"><span class="mono acid">Apr 20</span><b>First commit</b><span>Statuses, reporting and tasks by day two. Desktop app by day ten.</span></div>
+          <div class="chip reveal"><span class="mono acid">May</span><b>Desktop + OAuth</b><span>Signed installers, auto-update, mini-timer, third-party app auth</span></div>
+          <div class="chip reveal"><span class="mono acid">Jun</span><b>Contracts &amp; HR</b><span>SOW e-signature, HR, status page, deep links</span></div>
+          <div class="chip reveal"><span class="mono acid">Sep → Oct</span><b>AI &amp; deliverables</b><span>Briefs, sizing, staffing, dashboards, the Account Desk</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="mono">Stack</span><h2>Under the <span class="serif">hood.</span></h2></div>
+        </div>
+        <div class="tags reveal">
+          <span class="tag">Claude API (Opus · Sonnet · Haiku)</span><span class="tag">Tool use</span><span class="tag">Prompt caching</span>
+          <span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">TanStack Router &amp; Query</span><span class="tag">Tailwind</span>
+          <span class="tag">Hono</span><span class="tag">Zod</span><span class="tag">Prisma</span><span class="tag">Postgres</span>
+          <span class="tag">Tauri 2 / Rust</span><span class="tag">Astro</span><span class="tag">Vercel</span><span class="tag">S3 storage</span><span class="tag">pnpm monorepo</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="next-cs reveal">
+          <div><span class="mono">Want one of these?</span><h3>Let's build <span class="serif acid">yours.</span></h3></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn" href="/#work">← All work</a>
+            <a class="btn primary" href="mailto:murphster47@hotmail.com?subject=Saw%20mawobe">Email Kacey →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap mono">
+      <span>© <span id="year">2026</span> Kacey Murphy</span>
+      <span>Built with AI, obviously.</span>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
