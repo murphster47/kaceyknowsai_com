@@ -268,3 +268,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
 .next-cs { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 44px); background: var(--bg-2); }
 .next-cs h3 { font-size: clamp(28px, 4vw, 48px); letter-spacing: -.04em; margin: 8px 0 0; }
+
+/* Dark logos vanish on the dark theme: sit them on a light plate. */
+.card-art img, .cs-title img { background: var(--ink); border-radius: 28%; padding: 5%; }
